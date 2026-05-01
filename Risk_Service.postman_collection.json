@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "Risk Service (Mock)",
+    "description": "Colección de pruebas para el Microservicio B (Riesgos). Incluye casos felices y casos de validación.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Obtener Score de Riesgo (Éxito)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/risks/1234567890/score",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "risks",
+            "1234567890",
+            "score"
+          ]
+        },
+        "description": "Retorna un score aleatorio entre 0 y 100 simulando una latencia de 2 segundos."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Obtener Lista de Deudas (Éxito)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/risks/1234567890/debts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "risks",
+            "1234567890",
+            "debts"
+          ]
+        },
+        "description": "Retorna una lista de deudas aleatorias simulando una latencia de 1.5 segundos."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Cédula Inválida (Validation Error)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/risks/123abc/score",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "risks",
+            "123abc",
+            "score"
+          ]
+        },
+        "description": "Caso de error (HTTP 400). Prueba que la validación contra Inyección SQL y formatos inválidos (Regex ^[0-9]+$) funciona correctamente al enviar letras en lugar de números."
+      },
+      "response": []
+    }
+  ]
+}
