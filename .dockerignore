@@ -1,5 +1,16 @@
-*
-!target/*-runner
-!target/*-runner.jar
-!target/lib/*
-!target/quarkus-app/*
+# Excluir metadatos que nunca necesita el contenedor
+.git
+.gitignore
+README.md
+*.md
+
+# Artefactos de build local (el build stage compila en limpio)
+target/
+
+# Archivos IDE y del sistema
+.idea/
+*.iml
+.vscode/
+*.DS_Store
+
+# .mvn/, mvnw y pom.xml SÍ deben estar en el contexto (los usa el build stage)
